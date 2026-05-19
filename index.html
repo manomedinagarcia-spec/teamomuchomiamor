@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Prom Proposal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Libre+Caslon+Text&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-container": "#725f00",
+                      "surface-dim": "#250624",
+                      "on-background": "#ffd7f5",
+                      "primary-fixed": "#ffd7f5",
+                      "surface-bright": "#502d4c",
+                      "primary": "#ffaaf3",
+                      "on-secondary": "#3a3000",
+                      "outline-variant": "#52424f",
+                      "outline": "#9f8b9a",
+                      "surface-container-high": "#3f1e3c",
+                      "inverse-surface": "#ffd7f5",
+                      "error-container": "#93000a",
+                      "on-surface-variant": "#d7c0d0",
+                      "on-tertiary-fixed": "#380038",
+                      "on-surface": "#ffd7f5",
+                      "inverse-primary": "#a1239f",
+                      "on-primary-fixed-variant": "#810081",
+                      "surface-container-highest": "#4b2848",
+                      "secondary": "#fff9ef",
+                      "inverse-on-surface": "#472443",
+                      "on-tertiary-container": "#ff9bf3",
+                      "on-tertiary": "#5b005b",
+                      "on-primary": "#5b005b",
+                      "surface-tint": "#ffaaf3",
+                      "surface-container-low": "#2f0f2d",
+                      "secondary-fixed": "#ffe16d",
+                      "tertiary-fixed": "#ffd7f5",
+                      "surface-container": "#341331",
+                      "on-error": "#690005",
+                      "primary-fixed-dim": "#ffaaf3",
+                      "tertiary-container": "#8b008b",
+                      "background": "#250624",
+                      "on-tertiary-fixed-variant": "#810081",
+                      "primary-container": "#8b008b",
+                      "error": "#ffb4ab",
+                      "secondary-fixed-dim": "#e9c400",
+                      "on-primary-fixed": "#380038",
+                      "on-secondary-fixed": "#221b00",
+                      "on-primary-container": "#ff9bf4",
+                      "surface-variant": "#4b2848",
+                      "secondary-container": "#ffdb3c",
+                      "on-secondary-fixed-variant": "#544600",
+                      "on-error-container": "#ffdad6",
+                      "tertiary-fixed-dim": "#ffabf3",
+                      "surface": "#250624",
+                      "tertiary": "#ffabf3",
+                      "surface-container-lowest": "#1f021f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-lg": "4rem",
+                      "gutter": "24px",
+                      "stack-md": "2.5rem",
+                      "stack-sm": "1rem",
+                      "container-max": "800px"
+              },
+              "fontFamily": {
+                      "button-text": ["Plus Jakarta Sans"],
+                      "ui-label": ["Plus Jakarta Sans"],
+                      "headline-xl": ["Cinzel"],
+                      "headline-lg-mobile": ["EB Garamond"],
+                      "body-md": ["Libre Caslon Text"],
+                      "headline-lg": ["Cormorant Garamond"]
+              },
+              "fontSize": {
+                      "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "700"}],
+                      "ui-label": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "34px", "fontWeight": "500"}],
+                      "body-md": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg": ["36px", {"lineHeight": "44px", "fontWeight": "500"}]
+              }
+            },
+          }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background-color: rgba(37, 6, 36, 0.6);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 219, 60, 0.3);
+            border-bottom: 1px solid rgba(255, 219, 60, 0.3);
+            box-shadow: 0 0 30px rgba(255, 170, 243, 0.15);
+        }
+        
+        .royal-btn {
+            background-color: #fff9ef;
+            color: #3a3000;
+            box-shadow: 0 0 15px rgba(255, 219, 60, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .royal-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 25px rgba(255, 219, 60, 0.7);
+            filter: brightness(1.05);
+        }
+
+        .royal-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .evasive-btn {
+    border: 2px solid #ffaaf3;
+    color: #ffaaf3;
+    background: rgba(37, 6, 36, 0.4);
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    cursor: pointer;
+}
+        
+        .evasive-btn:hover {
+            background: rgba(255, 170, 243, 0.2);
+            box-shadow: 0 0 20px rgba(255, 170, 243, 0.5);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 10px rgba(255, 170, 243, 0.6);
+        }
+
+        .bg-overlay {
+            background: linear-gradient(to bottom, rgba(37, 6, 36, 0.6), rgba(37, 6, 36, 0.85));
+        }
+
+        .screen {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .screen.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            color: #ffaaf3;
+            pointer-events: none;
+            z-index: 60;
+            animation: float-up 6s linear forwards;
+            text-shadow: 0 0 8px rgba(255, 170, 243, 0.8);
+        }
+
+        @keyframes float-up {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+        }
+
+        #bg-standard, #bg-collage {
+            transition: opacity 1.2s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md overflow-hidden relative">
+<!-- Background Layers -->
+<div class="fixed inset-0 z-0">
+<!-- Standard Background (Screens 1-7) -->
+<div class="absolute inset-0 bg-cover bg-center opacity-100" id="bg-standard" style="background-image: url('fondo.jpg');">
+<div class="absolute inset-0 bg-overlay"></div>
+</div>
+<!-- Collage Background (Screen 8) -->
+<div class="absolute inset-0 bg-cover bg-center opacity-0" id="bg-collage" style="background-image: url('collage.jpg');">
+<div class="absolute inset-0 bg-black/50"></div>
+</div>
+</div>
+<!-- Floating Background Hearts Container -->
+<div class="fixed inset-0 z-50 pointer-events-none overflow-hidden" id="hearts-container"></div>
+<!-- Main Container -->
+<main class="relative z-10 min-h-screen flex flex-col items-center justify-center p-gutter max-w-container-max mx-auto w-full">
+<!-- Screen 1 -->
+<div class="screen active flex-col items-center justify-center w-full space-y-stack-lg text-center" id="screen-1">
+<div class="glass-panel p-8 md:p-12 rounded-lg max-w-2xl w-full">
+<p class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary text-glow mb-8 leading-relaxed">
+                    Oh, noble doncella… Habéis logrado llegar hasta este sitio oculto.
+                </p>
+<button class="royal-btn cursor-pointer font-button-text text-button-text px-8 py-3 rounded-full flex items-center justify-center mx-auto gap-2 transition-all" onclick="navigateToScreen(2)">
+                    Continuar <span class="material-symbols-outlined text-lg">local_florist</span>
+</button>
+</div>
+</div>
+<!-- Screen 2 -->
+<div class="screen flex-col items-center justify-center w-full space-y-stack-lg text-center" id="screen-2">
+<div class="glass-panel p-8 md:p-12 rounded-lg max-w-2xl w-full">
+<p class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary text-glow mb-8 leading-relaxed">
+                    Vuestra inteligencia y perseverancia han superado cada prueba del laberinto...
+                </p>
+<button class="royal-btn cursor-pointer font-button-text text-button-text px-8 py-3 rounded-full flex items-center justify-center mx-auto gap-2 transition-all" onclick="navigateToScreen(3)">
+                    Continuar <span class="material-symbols-outlined text-lg">local_florist</span>
+</button>
+</div>
+</div>
+<!-- Screen 3 -->
+<div class="screen flex-col items-center justify-center w-full space-y-stack-lg text-center" id="screen-3">
+<div class="glass-panel p-8 md:p-12 rounded-lg max-w-2xl w-full">
+<p class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary text-glow mb-8 leading-relaxed">
+                    y como premio por vuestra curiosidad e incansable labor, os he dejado fotos de este noble caballero
+                </p>
+<button class="royal-btn cursor-pointer font-button-text text-button-text px-8 py-3 rounded-full flex items-center justify-center mx-auto gap-2 transition-all" onclick="navigateToScreen(4)">
+                    Continuar <span class="material-symbols-outlined text-lg">local_florist</span>
+</button>
+</div>
+</div>
+<!-- Screen 4 -->
+<div class="screen flex-col items-center justify-center w-full space-y-stack-lg text-center" id="screen-4">
+<div class="glass-panel p-8 md:p-12 rounded-lg max-w-2xl w-full">
+<p class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary text-glow mb-8 leading-relaxed">
+                    Cada momento a vuestro lado, ha convertido mis dias ordinarios, en extraordinarios y los mas especiales que he tenido...
+                </p>
+<button class="royal-btn cursor-pointer font-button-text text-button-text px-8 py-3 rounded-full flex items-center justify-center mx-auto gap-2 transition-all" onclick="navigateToScreen(5)">
+                    Continuar <span class="material-symbols-outlined text-lg">local_florist</span>
+</button>
+</div>
+</div>
+<!-- Screen 5 -->
+<div class="screen flex-col items-center justify-center w-full space-y-stack-lg text-center" id="screen-5">
+<div class="glass-panel p-8 md:p-12 rounded-lg max-w-2xl w-full">
+<p class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary text-glow mb-8 leading-relaxed">
+                    y por ello, he creado este acertijo con el objetivo final de preguntaros algo
+                </p>
+<button class="royal-btn cursor-pointer font-button-text text-button-text px-8 py-3 rounded-full flex items-center justify-center mx-auto gap-2 transition-all" onclick="navigateToScreen(6)">
+                    Continuar <span class="material-symbols-outlined text-lg">local_florist</span>
+</button>
+</div>
+</div>
+<!-- Screen 6 -->
+<div class="screen flex-col items-center justify-center w-full space-y-stack-lg text-center" id="screen-6">
+<div class="glass-panel p-8 md:p-12 rounded-lg max-w-2xl w-full">
+<p class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary text-glow mb-8 leading-relaxed">
+                    Algo de suma importancia, y que a pesar de que ya conozco la probable respuesta, deseo preguntaros...
+                </p>
+<button class="royal-btn cursor-pointer font-button-text text-button-text px-8 py-3 rounded-full flex items-center justify-center mx-auto gap-2 transition-all" onclick="navigateToScreen(7)">
+                    Continuar <span class="material-symbols-outlined text-lg">local_florist</span>
+</button>
+</div>
+</div>
+<!-- Screen 7 (The Question) -->
+<div class="screen flex-col items-center justify-center w-full space-y-stack-lg text-center" id="screen-7">
+<div class="glass-panel p-8 md:p-12 rounded-lg max-w-3xl w-full">
+<h1 class="font-headline-xl text-headline-xl text-secondary text-glow mb-12">
+                    💗 Would you like to go to prom with me? 💗
+                </h1>
+<div class="flex flex-col md:flex-row items-center justify-center gap-6 relative min-h-[300px] w-full">
+<button 
+class="evasive-btn cursor-pointer font-button-text text-button-text px-6 py-3 rounded-full transition-all duration-200 z-20"
+id="no-button"
+style="
+position: absolute;
+top: 70%;
+left: 20%;
+">
+                        NOOOO PORQUE TE ODIOO MUCHOOOO
+                    </button>
+<button class="royal-btn cursor-pointer font-button-text text-button-text px-10 py-5 rounded-full text-lg z-10" id="yes-button" onclick="startFinalSequence()">
+                        CHI MI AMOL TE AMO MUTO MI AMOL
+                    </button>
+</div>
+</div>
+</div>
+<!-- Screen 8 (Success) -->
+<div class="screen flex-col items-center justify-center w-full space-y-stack-lg text-center" id="screen-8">
+<div class="glass-panel p-12 rounded-full border-4 border-secondary bg-surface-dim/80 backdrop-blur-xl scale-110 shadow-2xl">
+<h1 class="font-headline-xl text-headline-xl text-secondary text-glow animate-bounce">
+                    YUUUPIIIIII 🤪🤪🤪🤪🤪
+                </h1>
+</div>
+</div>
+  
+<!-- Screen 9 -->
+<div class="screen flex-col items-center justify-center w-full space-y-stack-lg text-center" id="screen-9">
+  <div class="glass-panel p-8 md:p-12 rounded-lg max-w-2xl w-full">
+
+    <h1 class="font-headline-xl text-secondary text-glow mb-8">
+      📜 Confirmando vuestra asistencia...
+    </h1>
+
+    <p class="text-lg mb-6">
+      Preparando autorización real para el gran baile 💗
+    </p>
+
+    <div class="animate-pulse text-5xl">
+      💌
+    </div>
+
+    <p class="mt-8 text-base opacity-80">
+      En breve recibiréis vuestro boleto oficial...
+    </p>
+
+  </div>
+</div>
+  
+</main>
+<script>
+        /**
+         * Navigation logic with robust state management
+         */
+        function navigateToScreen(screenId) {
+            const currentScreen = document.querySelector('.screen.active');
+            const nextScreen = document.getElementById(`screen-${screenId}`);
+
+            if (currentScreen && nextScreen) {
+                // Fade out current
+                currentScreen.style.opacity = '0';
+                
+                setTimeout(() => {
+                    currentScreen.classList.remove('active');
+                    currentScreen.style.display = 'none';
+
+                    // Prepare and show next
+                    nextScreen.style.display = 'flex';
+                    // Force reflow
+                    void nextScreen.offsetWidth;
+                    nextScreen.classList.add('active');
+                    nextScreen.style.opacity = '1';
+
+                    // Final screen logic
+                    if (screenId === 8) {
+                        handleFinalCelebration();
+                    }
+                }, 500);
+            }
+        }
+
+        /**
+         * Evasive "No" Button Logic
+         * Triggers on both mouseenter and mouseover for robustness
+         */
+        const noBtn = document.getElementById('no-button');
+
+        function moveButton() {
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+            
+            const randomX = Math.random() * (window.innerWidth - btnWidth - 120);
+const randomY = Math.random() * (window.innerHeight - btnHeight - 120);
+
+noBtn.style.position = 'fixed';
+noBtn.style.left = `${randomX}px`;
+noBtn.style.top = `${randomY}px`;
+noBtn.style.zIndex = '999';
+        }
+
+        if (noBtn) {
+            noBtn.addEventListener('mouseenter', moveButton);
+            noBtn.addEventListener('mouseover', moveButton);
+            noBtn.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                moveButton();
+            });
+        }
+
+        /**
+         * Screen 8 Final State Handling
+         */
+        function handleFinalCelebration() {
+            // Background transition to collage
+            const standardBg = document.getElementById('bg-standard');
+            const collageBg = document.getElementById('bg-collage');
+            
+            if(standardBg) standardBg.style.opacity = '0';
+            if(collageBg) collageBg.style.opacity = '1';
+            
+            // Continuous heart shower
+            startHeartAnimation();
+        }
+
+        /**
+         * Floating Heart Animation
+         */
+        function startHeartAnimation() {
+            const container = document.getElementById('hearts-container');
+            const hearts = ['💗', '💖', '💝', '💕', '🥰', '😍', '✨', '🌹'];
+            
+            const spawnHeart = () => {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+                
+                // Randomize appearance
+                const leftPos = Math.random() * 100;
+                const size = Math.random() * (50 - 25) + 25;
+                const duration = Math.random() * (5 - 3) + 3;
+                
+                heart.style.left = `${leftPos}vw`;
+                heart.style.fontSize = `${size}px`;
+                heart.style.animationDuration = `${duration}s`;
+                
+                container.appendChild(heart);
+                
+                // Cleanup
+                setTimeout(() => {
+                    heart.remove();
+                }, duration * 1000);
+            };
+
+            // Burst on success
+            for(let i = 0; i < 30; i++) {
+                setTimeout(spawnHeart, Math.random() * 1200);
+            }
+
+            // Rapid continuous stream
+            setInterval(spawnHeart, 250);
+        }
+
+        // Initialize state on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const active = document.querySelector('.screen.active');
+            if(active) {
+                active.style.display = 'flex';
+                active.style.opacity = '1';
+            }
+        });
+  
+  function startFinalSequence() {
+
+    navigateToScreen(8);
+
+    setTimeout(() => {
+
+        navigateToScreen(9);
+
+        setTimeout(() => {
+
+            const link = document.createElement('a');
+            link.href = 'BoletoProm.pdf';
+            link.download = 'BoletoProm.pdf';
+            link.click();
+
+        }, 3500);
+
+    }, 4000);
+}
+  
+    </script>
+</body></html>
